@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /booster-panel.html
+Disallow: /siparislerim.html
+Disallow: /hesabim.html
+Disallow: /tesekkur.html
+
+Sitemap: https://dorukboost.com/sitemap.xml

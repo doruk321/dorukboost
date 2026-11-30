@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Elo Boost">
+<meta property="og:title" content="DORUK ELO BOOST — Üyelik &amp; İletişim">
+<meta property="og:description" content="Doruk Elo Boost üyelik, giriş ve iletişim sayfası. 7/24 site içi canlı destek ve e-posta desteği.">
+<meta property="og:image" content="jett-sol-opt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Doruk Elo Boost üyelik, giriş ve iletişim sayfası. 7/24 site içi canlı destek ve e-posta desteği.">
+<title>DORUK ELO BOOST — Üyelik &amp; İletişim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ELO BOOST</span></h1>
+  </a>
+</header>
+
+<main>
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html" class="on">👤 Giriş / İletişim</a>
+  </nav>
+
+  <div class="g">
+    <!-- ═══ SOL KOLON (GİRİŞ YAPILDIYSA HESABIM ÖZETİ, DEĞİLSE GİRİŞ/KAYIT) ═══ -->
+    <section class="panel-box reveal" id="authCardSection" style="margin-bottom:0;align-self:start;">
+      <div id="loggedInSummaryBox" style="display:none;text-align:center;padding:10px 4px;">
+        <div id="iletisimAvatar" style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--r-dark));border:2px solid #ff8590;box-shadow:0 0 18px var(--r-glow);display:flex;align-items:center;justify-content:center;font-family:'Teko',sans-serif;font-size:36px;font-weight:700;color:#fff;margin:0 auto 12px;">U</div>
+        <span class="badge-role" style="border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,0.12);">● OTURUM AÇIK</span>
+        <h3 style="font-family:'Teko',sans-serif;font-size:32px;color:#fff;margin:8px 0 4px;">HOŞ GELDİN, <span id="iletisimUserName" style="color:var(--r);"></span></h3>
+        <p class="mut" style="font-size:13.5px;margin:0 0 20px;">Hesabınla zaten giriş yapmış durumdasın. Profil ayarlarına, siparişlerine veya canlı desteğe hemen geçebilirsin.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="hesabim.html" class="btn" style="width:100%;">👤 Hesabım &amp; Profil Ayarları</a>
+          <a href="siparislerim.html" class="btn s" style="width:100%;">📦 Siparişlerim</a>
+          <a href="siparis.html#siparis-formu" class="btn s" style="width:100%;">🚀 Yeni Boost Siparişi Ver</a>
+          <button type="button" class="btn sm" style="background:#b91c1c;width:100%;margin-top:4px;" onclick="DorukAuth.logout()">🚪 Güvenli Çıkış Yap</button>
+        </div>
+      </div>
+
+      <div id="guestAuthFormsWrap">
+      <div class="auth-tabs-header">
+        <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">🔐 Üye Girişi</button>
+        <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">📝 Yeni Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ SEKMESİ -->
+      <div id="authPaneLogin">
+        <form action="tesekkur.html" method="get" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label for="l-user">Kullanıcı Adı veya E-Posta</label>
+            <input id="l-user" name="luser" placeholder="Kullanıcı adınız" minlength="3" required>
+          </div>
+          <div>
+            <label for="l-pass">Şifre</label>
+            <input type="password" id="l-pass" name="lpass" placeholder="••••••••" minlength="4" required>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;cursor:pointer;color:#cbd5e1;font-weight:600;">
+              <input type="checkbox" id="l-remember" checked style="width:16px;height:16px;accent-color:var(--r);">
+              Beni Hatırla
+            </label>
+            <a href="#" id="forgotPassLink" style="color:#ff8590;text-decoration:none;font-weight:600;">Şifremi Unuttum?</a>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">🔐 Giriş Yap</button>
+        </form>
+        <p class="mut" style="text-align:center;font-size:12.5px;margin-top:16px;">
+          Hesabın yok mu? <a href="#" onclick="switchAuthTab('register');return false;" style="color:var(--r);font-weight:700;text-decoration:none;">Hemen Kayıt Ol ➔</a>
+        </p>
+      </div>
+
+      <!-- KAYIT SEKMESİ -->
+      <div id="authPaneRegister" style="display:none;">
+        <form action="tesekkur.html" method="get" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label for="r-user">Kullanıcı Adı</label>
+            <input id="r-user" name="ruser" placeholder="Örn: DorukYildiz" minlength="3" maxlength="24" required>
+          </div>
+          <div>
+            <label for="r-email">E-Posta Adresi</label>
+            <input type="email" id="r-email" name="remail" placeholder="ornek@mail.com" maxlength="50" required>
+          </div>
+          <div>
+            <label for="r-pass">Şifre Belirle</label>
+            <input type="password" id="r-pass" name="rpass" placeholder="En az 6 karakter" minlength="6" maxlength="24" required>
+          </div>
+          <div>
+            <label for="r-pass2">Şifre Tekrar</label>
+            <input type="password" id="r-pass2" name="rpass2" placeholder="Şifrenizi tekrar girin" minlength="6" maxlength="24" required>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;cursor:pointer;color:#cbd5e1;font-size:12.5px;font-weight:500;">
+            <input type="checkbox" id="r-terms" checked required style="width:16px;height:16px;accent-color:var(--r);flex-shrink:0;">
+            Kullanım şartlarını ve hesap güvenliği politikasını kabul ediyorum.
+          </label>
+          <button type="submit" class="btn" style="width:100%;">🚀 Ücretsiz Kayıt Ol</button>
+        </form>
+        <p class="mut" style="text-align:center;font-size:12.5px;margin-top:16px;">
+          Zaten üye misin? <a href="#" onclick="switchAuthTab('login');return false;" style="color:var(--r);font-weight:700;text-decoration:none;">Giriş Yap ➔</a>
+        </p>
+      </div>
+
+      <hr class="sep">
+      <div style="text-align:center;font-size:12.5px;color:var(--m);">
+        🛡️ Onaylı booster mısınız? <a href="booster-panel.html" style="color:#60a5fa;font-weight:700;text-decoration:none;">Booster Giriş Paneline Git ➔</a>
+      </div>
+      </div><!-- /guestAuthFormsWrap -->
+    </section>
+
+    <!-- ═══ SAĞ KOLON ═══ -->
+    <section class="panel-box reveal" style="margin-bottom:0;">
+      <h2 class="section-title">📩 BİZE ULAŞIN</h2>
+      <form id="contactForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label for="m-name">Adınız Soyadınız</label>
+          <input id="m-name" name="mname" placeholder="Adınız Soyadınız" maxlength="40" required>
+        </div>
+        <div>
+          <label for="m-contact">E-Posta veya Telefon / WhatsApp</label>
+          <input id="m-contact" name="mcontact" placeholder="Örn: 0555 123 4567 veya mail@site.com" maxlength="50" required>
+        </div>
+        <div>
+          <label for="m-topic">Konu Seçimi</label>
+          <select id="m-topic" name="mtopic">
+            <option value="destek">Sipariş &amp; Teslimat Desteği</option>
+            <option value="teklif">Özel Radyant / Koçluk Teklifi</option>
+            <option value="basvuru">Booster Ekibine Katılım Başvurusu</option>
+            <option value="oneri">Öneri &amp; Şikayet</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-body">Mesajınız</label>
+          <textarea id="m-body" name="mbody" placeholder="Sorunuzu veya talebinizi buraya yazın..." maxlength="400" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Mesajı Gönder</button>
+      </form>
+
+      <hr class="sep">
+
+      <!-- İletişim Bilgileri -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="feature-card" style="flex-direction:row;align-items:center;gap:14px;padding:16px;cursor:pointer;border-color:rgba(255,70,85,0.4);" onclick="window.openLiveChat && window.openLiveChat();" title="Canlı Desteği Başlat">
+          <span style="font-size:26px;">💬</span>
+          <div>
+            <h3 style="margin:0;font-size:18px;color:#fff;">7/24 Siteden Canlı Destek</h3>
+            <small style="color:#4ade80;font-weight:700;">🟢 Şu an Çevrimiçi — Tıkla ve Sohbet Başlat</small>
+          </div>
+        </div>
+        <div class="feature-card" style="flex-direction:row;align-items:center;gap:14px;padding:16px;">
+          <span style="font-size:26px;">📧</span>
+          <div>
+            <h3 style="margin:0;font-size:18px;">Destek E-Posta</h3>
+            <small class="mut"><a href="mailto:dorukulas@hotmail.com.tr" style="color:var(--m);text-decoration:none;">dorukulas@hotmail.com.tr</a></small>
+          </div>
+        </div>
+        <div class="feature-card" style="flex-direction:row;align-items:center;gap:14px;padding:16px;">
+          <span style="font-size:26px;">🕒</span>
+          <div>
+            <h3 style="margin:0;font-size:18px;">Hizmet Saatleri</h3>
+            <small class="mut">7/24 Kesintisiz Operasyon</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+
+<a href="#top" class="back-top" id="backTop" title="Yukarı Çık">↑</a>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => { btn.classList.toggle('show', window.scrollY > 400); });
+
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('authPaneLogin').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('authPaneRegister').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+  document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+}
+
+// Giriş yapmış kullanıcıya Giriş/Kayıt formlarını GİZLE, Hesabım özetini göster
+document.addEventListener('DOMContentLoaded', () => {
+  const user = (window.DorukAuth && window.DorukAuth.getUser()) || localStorage.getItem('doruk_boost_user') || sessionStorage.getItem('doruk_boost_user');
+  if (user) {
+    const guestWrap = document.getElementById('guestAuthFormsWrap');
+    const summaryBox = document.getElementById('loggedInSummaryBox');
+    if (guestWrap) guestWrap.style.display = 'none';
+    if (summaryBox) summaryBox.style.display = 'block';
+    const nameEl = document.getElementById('iletisimUserName');
+    const avEl = document.getElementById('iletisimAvatar');
+    if (nameEl) nameEl.textContent = user;
+    if (avEl) avEl.textContent = user.charAt(0).toUpperCase();
+    const mName = document.getElementById('m-name');
+    if (mName && !mName.value) mName.value = user;
+  }
+});
+
+// Bize Ulaşın formunu Supabase'e kaydet
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const oldText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Gönderiliyor...';
+
+    const payload = {
+      name: document.getElementById('m-name').value.trim(),
+      contact: document.getElementById('m-contact').value.trim(),
+      topic: document.getElementById('m-topic').value,
+      message: document.getElementById('m-body').value.trim()
+    };
+
+    if (window.DorukDB && window.DorukDB.isReady()) {
+      const res = await window.DorukDB.sendContactMessage(payload);
+      if (!res.ok) {
+        await DorukUI.alert('❌ Mesaj gönderilemedi: ' + (res.error || 'Bağlantı hatası'), { title: 'GÖNDERİM HATASI' });
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
+        return;
+      }
+    }
+
+    await DorukUI.alert('✅ Mesajınız bize ulaştı! En kısa sürede verdiğiniz iletişim bilgisinden dönüş yapacağız.', { title: 'MESAJ İLETİLDİ', type: 'success' });
+    contactForm.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = oldText;
+  });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+</body>
+</html>

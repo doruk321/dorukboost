@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta name="robots" content="noindex, nofollow">
+<title>DORUK ELO BOOST — Kurucu Admin Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ADMIN PANELİ</span></h1>
+  </a>
+</header>
+
+<main>
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html">👤 Giriş / İletişim</a>
+  </nav>
+
+  <!-- ═══ 1. ADMİN GİRİŞ KAPISI ═══ -->
+  <section class="panel-box reveal" id="adminAuthGate" style="max-width:500px;margin:30px auto;text-align:center;">
+    <span style="font-size:48px;display:block;margin-bottom:10px;filter:drop-shadow(0 0 15px var(--r-glow));">👑</span>
+    <span class="hero-tag" style="border-color:var(--gold);color:#fde68a;">KURUCU YÖNETİM ALANI</span>
+    <h2 style="font-family:'Teko',sans-serif;font-size:36px;color:#fff;margin:10px 0 6px;">ADMIN GİRİŞİ</h2>
+    <p class="mut" style="font-size:13.5px;line-height:1.6;margin-bottom:20px;">
+      Tüm üyelikleri, siparişleri, mesajları ve çekim taleplerini yönetmek için yetkili PIN kodunuzu girin.
+    </p>
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="display:flex;flex-direction:column;gap:14px;text-align:left;">
+      <div>
+        <label for="adminPinInput">Kurucu Güvenlik PIN / Şifresi</label>
+        <input type="password" id="adminPinInput" placeholder="••••••••" required>
+      </div>
+      <div id="adminLoginError" style="display:none;color:#f87171;font-size:13px;font-weight:600;padding:10px;background:rgba(239,68,68,0.15);border:1px solid #ef4444;border-radius:8px;text-align:center;">
+        ❌ Hatalı güvenlik PIN'i! Erişim reddedildi.
+      </div>
+      <button type="submit" class="btn" style="width:100%;">👑 Admin Paneline Giriş Yap</button>
+    </form>
+  </section>
+
+  <!-- ═══ 2. ADMİN DASHBOARD ═══ -->
+  <div id="adminDashboard" style="display:none;">
+    <!-- Üst Bar -->
+    <section class="booster-header-card reveal" style="border-color:var(--gold);">
+      <div>
+        <span class="badge-role" style="border-color:var(--gold);color:#fde68a;background:rgba(251,191,36,0.15);">👑 KURUCU • TAM YETKİ</span>
+        <h2 style="margin:6px 0 2px;font-family:'Teko',sans-serif;font-size:34px;color:#fff;line-height:1;">DORUKBOOST YÖNETİM MERKEZİ</h2>
+        <p class="mut" style="margin:0;font-size:13px;">Supabase canlı veritabanına doğrudan bağlıdır.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn sm s" onclick="loadAdminData()">🔄 Verileri Yenile</button>
+        <a href="booster-panel.html" class="btn sm s">🛡️ Booster Paneli</a>
+        <button type="button" class="btn sm" style="background:#b91c1c;" onclick="handleAdminLogout()">🚪 Çıkış</button>
+      </div>
+    </section>
+
+    <!-- İstatistikler -->
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <span class="stat-icon">👥</span>
+        <span class="stat-num" id="admUsersCount">0</span>
+        <span class="stat-label">Kayıtlı Üye</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">📦</span>
+        <span class="stat-num" id="admOrdersCount" style="color:#60a5fa;">0</span>
+        <span class="stat-label">Toplam Sipariş</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">💰</span>
+        <span class="stat-num" id="admRevenue" style="color:#4ade80;">0 ₺</span>
+        <span class="stat-label">Toplam Ciro</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">📩</span>
+        <span class="stat-num" id="admMessagesCount" style="color:#fbbf24;">0</span>
+        <span class="stat-label">Gelen Mesaj</span>
+      </div>
+    </div>
+
+    <!-- Sekmeler -->
+    <section class="panel-box reveal" style="margin-bottom:0;">
+      <div class="order-filter-tabs" id="adminTabs" style="margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">
+        <button type="button" class="order-filter-btn active" data-tab="users">👥 Üyelikler (<span id="tabUsersBadge">0</span>)</button>
+        <button type="button" class="order-filter-btn" data-tab="orders">📦 Siparişler (<span id="tabOrdersBadge">0</span>)</button>
+        <button type="button" class="order-filter-btn" data-tab="messages">📩 İletişim Mesajları (<span id="tabMsgsBadge">0</span>)</button>
+        <button type="button" class="order-filter-btn" data-tab="withdrawals">💸 Çekim Talepleri (<span id="tabWithdrawBadge">0</span>)</button>
+        <button type="button" class="order-filter-btn" data-tab="reviews">⭐ Yorumlar (<span id="tabReviewsBadge">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: ÜYELİKLER -->
+      <div id="admPane_users">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0;">👥 TÜM KAYITLI ÜYELİKLER</h3>
+          <input type="text" id="userSearchInput" placeholder="🔍 Kullanıcı adı veya e-posta ara..." style="max-width:300px;padding:9px 14px;" oninput="renderUsersTable()">
+        </div>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>E-Posta Adresi</th>
+                <th>Rol</th>
+                <th>Sipariş Sayısı</th>
+                <th>Kayıt Tarihi</th>
+              </tr>
+            </thead>
+            <tbody id="admUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: SİPARİŞLER -->
+      <div id="admPane_orders" style="display:none;">
+        <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0 0 14px;">📦 TÜM SİPARİŞLER</h3>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Müşteri / Riot ID</th>
+                <th>Rota</th>
+                <th>Booster</th>
+                <th>Durum</th>
+                <th>Tutar</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="admOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: İLETİŞİM MESAJLARI -->
+      <div id="admPane_messages" style="display:none;">
+        <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0 0 14px;">📩 "BİZE ULAŞIN" MESAJLARI</h3>
+        <div id="admMessagesList" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <!-- TAB 4: ÇEKİM TALEPLERİ -->
+      <div id="admPane_withdrawals" style="display:none;">
+        <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0 0 14px;">💸 BOOSTER IBAN ÇEKİM TALEPLERİ</h3>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Booster</th>
+                <th>Tutar</th>
+                <th>IBAN / Hesap</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="admWithdrawBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: YORUMLAR -->
+      <div id="admPane_reviews" style="display:none;">
+        <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0 0 14px;">⭐ MÜŞTERİ YORUMLARI</h3>
+        <div id="admReviewsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+<a href="#top" class="back-top" id="backTop" title="Yukarı Çık">↑</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+
+<script>
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => { btn.classList.toggle('show', window.scrollY > 400); });
+
+let admProfiles = [];
+let admOrders = [];
+let admMessages = [];
+let admWithdrawals = [];
+let admReviews = [];
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>'"]/g, t => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[t] || t));
+}
+
+function fmtDate(iso) {
+  try { return iso ? new Date(iso).toLocaleString('tr-TR') : '-'; } catch (e) { return '-'; }
+}
+
+// Sekme geçişleri
+document.querySelectorAll('#adminTabs .order-filter-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#adminTabs .order-filter-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const tab = b.dataset.tab;
+    ['users', 'orders', 'messages', 'withdrawals', 'reviews'].forEach(t => {
+      document.getElementById('admPane_' + t).style.display = (t === tab) ? 'block' : 'none';
+    });
+  });
+});
+
+function checkAdminAccess() {
+  const hasPin = !!(window.DorukDB && window.DorukDB.getStaffPin && window.DorukDB.getStaffPin());
+  const ok = sessionStorage.getItem('doruk_admin_auth') === '1' && hasPin;
+  document.getElementById('adminAuthGate').style.display = ok ? 'none' : 'block';
+  document.getElementById('adminDashboard').style.display = ok ? 'block' : 'none';
+  if (ok) loadAdminData();
+}
+
+async function handleAdminLogin(e) {
+  e.preventDefault();
+  const pin = document.getElementById('adminPinInput').value.trim();
+  const err = document.getElementById('adminLoginError');
+  const submitBtn = document.querySelector('#adminLoginForm button[type="submit"]');
+  const old = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Doğrulanıyor...';
+
+  let valid = false;
+  if (window.DorukDB && window.DorukDB.verifyBoosterPin) {
+    valid = await window.DorukDB.verifyBoosterPin(pin);
+  }
+  submitBtn.disabled = false;
+  submitBtn.textContent = old;
+
+  if (valid) {
+    err.style.display = 'none';
+    sessionStorage.setItem('doruk_admin_auth', '1');
+    checkAdminAccess();
+  } else {
+    err.style.display = 'block';
+  }
+}
+
+function handleAdminLogout() {
+  sessionStorage.removeItem('doruk_admin_auth');
+  if (window.DorukDB && window.DorukDB.setStaffPin) window.DorukDB.setStaffPin('');
+  window.location.reload();
+}
+
+async function loadAdminData() {
+  if (!window.DorukDB || !window.DorukDB.isReady()) return;
+
+  const [profiles, orders, messages, withdrawals, reviews] = await Promise.all([
+    window.DorukDB.getAllProfiles(),
+    window.DorukDB.getOrders(),
+    window.DorukDB.getAllContactMessages(),
+    window.DorukDB.getAllWithdrawals(),
+    window.DorukDB.getReviews()
+  ]);
+
+  admProfiles = profiles;
+  admOrders = orders;
+  admMessages = messages;
+  admWithdrawals = withdrawals;
+  admReviews = reviews;
+
+  // Üst istatistikler
+  document.getElementById('admUsersCount').textContent = profiles.length;
+  document.getElementById('admOrdersCount').textContent = orders.length;
+  document.getElementById('admMessagesCount').textContent = messages.length;
+
+  const totalRev = orders.reduce((s, o) => {
+    const n = o.priceNum || (parseInt(String(o.price || '0').replace(/[^\d]/g, ''), 10) / 100) || 0;
+    return s + n;
+  }, 0);
+  document.getElementById('admRevenue').textContent = totalRev.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
+
+  // Sekme rozetleri
+  document.getElementById('tabUsersBadge').textContent = profiles.length;
+  document.getElementById('tabOrdersBadge').textContent = orders.length;
+  document.getElementById('tabMsgsBadge').textContent = messages.length;
+  document.getElementById('tabWithdrawBadge').textContent = withdrawals.length;
+  document.getElementById('tabReviewsBadge').textContent = reviews.length;
+
+  renderUsersTable();
+  renderOrdersTable();
+  renderMessagesList();
+  renderWithdrawalsTable();
+  renderReviewsList();
+}
+
+function renderUsersTable() {
+  const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
+  const list = admProfiles.filter(u =>
+    !q ||
+    (u.username && u.username.toLowerCase().includes(q)) ||
+    (u.email && u.email.toLowerCase().includes(q))
+  );
+  const body = document.getElementById('admUsersBody');
+  if (!list.length) {
+    body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--m);">Kayıtlı üye bulunamadı.</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map((u, idx) => {
+    const oCount = admOrders.filter(o => o.user && u.username && o.user.toLowerCase() === u.username.toLowerCase()).length;
+    return `
+      <tr>
+        <td class="mut">${idx + 1}</td>
+        <td><b style="color:#fff;">👤 ${esc(u.username)}</b></td>
+        <td><span style="color:#cbd5e1;font-family:monospace;font-size:13px;">${esc(u.email || '-')}</span></td>
+        <td><span class="badge-role" style="margin:0;">${esc((u.role || 'customer').toUpperCase())}</span></td>
+        <td><b style="color:${oCount > 0 ? '#4ade80' : 'var(--m)'};">${oCount} Sipariş</b></td>
+        <td class="mut" style="font-size:12.5px;">${fmtDate(u.created_at)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderOrdersTable() {
+  const body = document.getElementById('admOrdersBody');
+  if (!admOrders.length) {
+    body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--m);">Henüz sipariş yok.</td></tr>';
+    return;
+  }
+  body.innerHTML = admOrders.map(o => `
+    <tr>
+      <td><span class="order-pool-badge">${esc(o.id)}</span></td>
+      <td>
+        <b style="color:#fff;">${esc(o.user)}</b><br>
+        <small class="mut">${esc(o.riotId)} • ${o.progress || 0} Win</small>
+      </td>
+      <td>${esc(o.curRank)} ➔ ${esc(o.tgtRank)}</td>
+      <td>${o.booster ? `<b style="color:#4ade80;">${esc(o.booster)}</b>` : '<span class="mut">Atanmadı</span>'}</td>
+      <td>
+        <select onchange="adminChangeOrderStatus('${esc(o.id)}', this.value)" style="padding:5px 8px;font-size:12px;min-width:115px;">
+          <option value="bekliyor" ${o.status === 'bekliyor' ? 'selected' : ''}>⏳ Bekliyor</option>
+          <option value="aktif" ${o.status === 'aktif' ? 'selected' : ''}>🟢 Devam Ediyor</option>
+          <option value="tamamlandi" ${o.status === 'tamamlandi' ? 'selected' : ''}>✅ Tamamlandı</option>
+        </select>
+      </td>
+      <td><b style="color:#4ade80;">${esc(o.price)}</b></td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="cred-copy-btn" style="border-color:#3b82f6;color:#93c5fd;background:rgba(59,130,246,0.18);" onclick="openOrderChat('${esc(o.id)}', 'booster')">💬 Sohbet</button>
+        <button type="button" class="cred-copy-btn" onclick="adminDeleteOrder('${esc(o.id)}')">🗑️ Sil</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderMessagesList() {
+  const el = document.getElementById('admMessagesList');
+  if (!admMessages.length) {
+    el.innerHTML = '<div class="feature-card" style="text-align:center;padding:24px;color:var(--m);">Henüz iletişim mesajı yok.</div>';
+    return;
+  }
+  el.innerHTML = admMessages.map(m => `
+    <div class="feature-card" style="padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <div>
+          <b style="color:#fff;">${esc(m.name)}</b> • <span style="color:#60a5fa;">${esc(m.contact)}</span>
+          <span class="badge-role" style="margin-left:8px;">${esc(m.topic)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <small class="mut">${fmtDate(m.created_at)}</small>
+          <button type="button" class="cred-copy-btn" onclick="adminDeleteMsg(${m.id})">🗑️ Sil</button>
+        </div>
+      </div>
+      <p style="margin:0;color:#cbd5e1;font-size:13.5px;">${esc(m.message)}</p>
+    </div>
+  `).join('');
+}
+
+function renderWithdrawalsTable() {
+  const body = document.getElementById('admWithdrawBody');
+  if (!admWithdrawals.length) {
+    body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--m);">Henüz çekim talebi yok.</td></tr>';
+    return;
+  }
+  body.innerHTML = admWithdrawals.map(w => `
+    <tr>
+      <td><b style="color:#fff;">${esc(w.booster_name)}</b></td>
+      <td><b style="color:#4ade80;">${Number(w.amount || 0).toLocaleString('tr-TR')} ₺</b></td>
+      <td style="font-family:monospace;font-size:12.5px;">${esc(w.account_info)}</td>
+      <td class="mut" style="font-size:12px;">${fmtDate(w.created_at)}</td>
+      <td>${w.status === 'odendi' ? '<span class="status-pill status-done">✅ Ödendi</span>' : '<span class="status-pill status-pending">⏳ Bekliyor</span>'}</td>
+      <td>
+        ${w.status !== 'odendi' ? `<button type="button" class="cred-copy-btn" style="border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,0.15);" onclick="adminMarkPaid(${w.id})">✅ Ödendi Yap</button>` : '—'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderReviewsList() {
+  const el = document.getElementById('admReviewsList');
+  if (!admReviews.length) {
+    el.innerHTML = '<div class="feature-card" style="text-align:center;padding:24px;color:var(--m);">Henüz müşteri yorumu yok.</div>';
+    return;
+  }
+  el.innerHTML = admReviews.map(r => `
+    <div class="feature-card" style="padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="color:var(--gold);letter-spacing:2px;">${'★'.repeat(r.rating || 5)}</span>
+          <b style="color:#fff;margin-left:8px;">${esc(r.user)}</b>
+          <small class="mut">(${esc(r.route)} • Booster: ${esc(r.booster)})</small>
+        </div>
+        <button type="button" class="cred-copy-btn" onclick="adminDeleteReview(${r.id})">🗑️ Sil</button>
+      </div>
+      <p style="margin:0;color:#cbd5e1;font-size:13.5px;font-style:italic;">"${esc(r.text)}"</p>
+    </div>
+  `).join('');
+}
+
+window.adminChangeOrderStatus = async function(orderId, newStatus) {
+  await window.DorukDB.updateOrder(orderId, { status: newStatus });
+  loadAdminData();
+};
+
+window.adminDeleteOrder = async function(orderId) {
+  if (!(await DorukUI.confirm(`⚠️ ${orderId} numaralı siparişi veritabanından kalıcı olarak silmek istiyor musunuz?`, {
+    title: 'SİPARİŞİ SİL', okText: 'KALICI SİL', cancelText: 'İPTAL', danger: true
+  }))) return;
+  await window.DorukDB.deleteOrder(orderId);
+  DorukUI.toast(`🗑️ ${orderId} siparişi silindi.`, { type: 'info' });
+  loadAdminData();
+};
+
+window.adminDeleteMsg = async function(id) {
+  if (!(await DorukUI.confirm('⚠️ Bu iletişim mesajını silmek istiyor musunuz?', {
+    title: 'MESAJI SİL', okText: 'SİL', cancelText: 'İPTAL', danger: true
+  }))) return;
+  await window.DorukDB.deleteContactMessage(id);
+  DorukUI.toast('🗑️ İletişim mesajı silindi.', { type: 'info' });
+  loadAdminData();
+};
+
+window.adminMarkPaid = async function(id) {
+  await window.DorukDB.updateWithdrawalStatus(id, 'odendi');
+  DorukUI.toast('✅ Çekim talebi ödendi olarak işaretlendi.', { type: 'success' });
+  loadAdminData();
+};
+
+window.adminDeleteReview = async function(id) {
+  if (!(await DorukUI.confirm('⚠️ Bu müşteri yorumunu silmek istiyor musunuz?', {
+    title: 'YORUMU SİL', okText: 'SİL', cancelText: 'İPTAL', danger: true
+  }))) return;
+  await window.DorukDB.deleteReview(id);
+  DorukUI.toast('🗑️ Müşteri yorumu silindi.', { type: 'info' });
+  loadAdminData();
+};
+
+document.addEventListener('DOMContentLoaded', checkAdminAccess);
+</script>
+</body>
+</html>

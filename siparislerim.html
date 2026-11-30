@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Elo Boost">
+<meta property="og:title" content="DORUK ELO BOOST — Siparişlerim">
+<meta property="og:description" content="Aktif ve tamamlanan Valorant Elo Boost siparişlerinizi canlı takip edin, booster'ınızla sohbet edin ve değerlendirme yapın.">
+<meta property="og:image" content="jett-sol-opt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Doruk Elo Boost müşteri sipariş takip, canlı sohbet ve değerlendirme paneli.">
+<title>DORUK ELO BOOST — Siparişlerim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<!-- ═══ HEADER ═══ -->
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ELO BOOST</span></h1>
+  </a>
+</header>
+
+<main>
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html">👤 Giriş / İletişim</a>
+  </nav>
+
+  <!-- ═══ GİRİŞ KİLİDİ (Giriş yoksa veya Booster oturumu açıksa) ═══ -->
+  <div id="customerOrdersGate" style="display:none;"></div>
+
+  <!-- ═══ MÜŞTERİ SİPARİŞLERİM PANELİ ═══ -->
+  <div id="customerOrdersView" style="display:none;">
+
+    <!-- Üst Özet Kartı -->
+    <section class="booster-header-card reveal">
+      <div>
+        <span class="badge-role" style="margin-bottom:6px;">MÜŞTERİ PANELİ</span>
+        <h2 style="margin:0;font-family:'Teko',sans-serif;font-size:36px;color:#fff;line-height:1;">
+          HOŞ GELDİN, <span id="customerWelcomeName" style="color:var(--r);">OYUNCU</span>
+        </h2>
+        <p class="mut" style="margin:6px 0 0;font-size:13.5px;">
+          Tüm boost siparişlerini buradan canlı takip edebilir, atanan booster ile doğrudan konuşabilir ve biten siparişleri puanlayabilirsin.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="siparis.html" class="btn sm">🚀 Yeni Boost Siparişi</a>
+        <button type="button" class="btn sm s" onclick="renderMyOrders()">🔄 Yenile</button>
+      </div>
+    </section>
+
+    <!-- İstatistikler -->
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <span class="stat-icon">📦</span>
+        <span class="stat-num" id="myTotalCount">0</span>
+        <span class="stat-label">Toplam Sipariş</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⏳</span>
+        <span class="stat-num" id="myPendingCount" style="color:#fbbf24;">0</span>
+        <span class="stat-label">Bekleyen</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⚔️</span>
+        <span class="stat-num" id="myActiveCount" style="color:#4ade80;">0</span>
+        <span class="stat-label">Devam Ediyor</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🏆</span>
+        <span class="stat-num" id="myDoneCount" style="color:#60a5fa;">0</span>
+        <span class="stat-label">Tamamlandı</span>
+      </div>
+    </div>
+
+    <!-- Sipariş Listesi & Filtreler -->
+    <section class="panel-box reveal" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+        <h2 class="section-title" style="margin:0;">📦 SİPARİŞLERİM</h2>
+        <div class="order-filter-tabs" id="orderFilterTabs">
+          <button type="button" class="order-filter-btn active" data-filter="all">Tümü</button>
+          <button type="button" class="order-filter-btn" data-filter="bekliyor">⏳ Bekliyor</button>
+          <button type="button" class="order-filter-btn" data-filter="aktif">🟢 Devam Ediyor</button>
+          <button type="button" class="order-filter-btn" data-filter="tamamlandi">✅ Tamamlandı</button>
+        </div>
+      </div>
+
+      <div id="myOrdersList" style="display:flex;flex-direction:column;gap:16px;">
+        <!-- JavaScript ile dinamik doldurulur -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+
+<a href="#top" class="back-top" id="backTop" title="Yukarı Çık">↑</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+
+<script>
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => { btn.classList.toggle('show', window.scrollY > 400); });
+
+let currentFilter = 'all';
+
+document.querySelectorAll('#orderFilterTabs .order-filter-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#orderFilterTabs .order-filter-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    renderMyOrders();
+  });
+});
+
+function escapeHTML(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag] || tag));
+}
+
+function initCustomerOrdersPage() {
+  const user = window.DorukAuth && window.DorukAuth.getUser();
+  const booster = window.DorukAuth && window.DorukAuth.getBooster();
+  const gate = document.getElementById('customerOrdersGate');
+  const view = document.getElementById('customerOrdersView');
+
+  if (!user) {
+    view.style.display = 'none';
+    gate.style.display = 'block';
+    gate.innerHTML = booster ? `
+      <div class="auth-gate-banner">
+        <span class="auth-gate-icon">🛡️</span>
+        <h3>BOOSTER OTURUMU AÇIK</h3>
+        <p>Şu anda <b>${escapeHTML(booster)}</b> booster hesabıyla giriş yapmış durumdasınız. Müşteri siparişlerini görmek için önce booster çıkışını yapıp müşteri hesabıyla giriş yapmalısınız.</p>
+        <div class="auth-gate-actions" style="flex-wrap:wrap;">
+          <a href="booster-panel.html" class="btn s">🛡️ Booster Paneline Dön</a>
+          <a href="iletisim.html" class="btn">👤 Müşteri Olarak Giriş Yap</a>
+        </div>
+      </div>
+    ` : `
+      <div class="auth-gate-banner">
+        <span class="auth-gate-icon">🔒</span>
+        <h3>SİPARİŞLERİNİZİ GÖRMEK İÇİN GİRİŞ YAPIN</h3>
+        <p>Verdiğiniz boost siparişlerinin durumunu (Bekliyor / Devam Ediyor / Tamamlandı) görmek ve booster'ınızla canlı konuşmak için üye girişi yapmanız gerekiyor.</p>
+        <div class="auth-gate-actions">
+          <a href="iletisim.html" class="btn">🔐 Giriş Yap veya Kayıt Ol</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  gate.style.display = 'none';
+  view.style.display = 'block';
+  document.getElementById('customerWelcomeName').textContent = user;
+  renderMyOrders();
+}
+
+let cachedMyOrders = [];
+let ordersRealtimeSub = null;
+
+async function renderMyOrders() {
+  const user = window.DorukAuth && window.DorukAuth.getUser();
+  if (!user) return;
+
+  const listEl = document.getElementById('myOrdersList');
+  if (cachedMyOrders.length === 0) {
+    listEl.innerHTML = '<div class="feature-card" style="text-align:center;padding:28px;color:var(--m);">⏳ Siparişleriniz veritabanından yükleniyor...</div>';
+  }
+
+  let myOrders = [];
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    myOrders = await window.DorukDB.getCustomerOrders(user);
+  } else {
+    try {
+      const allOrders = JSON.parse(localStorage.getItem('doruk_orders') || '[]');
+      myOrders = allOrders.filter(o => o.user && o.user.toLowerCase() === user.toLowerCase());
+    } catch (e) {}
+  }
+  cachedMyOrders = myOrders;
+
+  // İstatistikleri güncelle
+  document.getElementById('myTotalCount').textContent = myOrders.length;
+  document.getElementById('myPendingCount').textContent = myOrders.filter(o => o.status === 'bekliyor').length;
+  document.getElementById('myActiveCount').textContent = myOrders.filter(o => o.status === 'aktif').length;
+  document.getElementById('myDoneCount').textContent = myOrders.filter(o => o.status === 'tamamlandi').length;
+
+  const filtered = currentFilter === 'all' ? myOrders : myOrders.filter(o => o.status === currentFilter);
+
+  if (myOrders.length === 0) {
+    listEl.innerHTML = `
+      <div class="feature-card" style="text-align:center;padding:38px 20px;">
+        <span style="font-size:44px;display:block;margin-bottom:10px;">🛒</span>
+        <h3 style="margin:0 0 6px;">Henüz Bir Boost Siparişiniz Yok</h3>
+        <p class="mut" style="margin:0 auto 18px;max-width:460px;">İlk siparişinizi oluşturduğunuzda anında buraya düşecek ve durumunu canlı takip edebileceksiniz.</p>
+        <div><a href="siparis.html" class="btn">🚀 Hemen İlk Siparişini Ver</a></div>
+      </div>
+    `;
+    return;
+  }
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="feature-card" style="text-align:center;padding:28px 20px;">
+        <p class="mut" style="margin:0;">Bu kategoride sipariş bulunmuyor.</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(order => {
+    const cleanId = order.id.replace('#', '');
+    let statusHTML = '<span class="status-pill status-pending">⏳ Booster Bekleniyor</span>';
+    if (order.status === 'aktif') {
+      statusHTML = '<span class="status-pill status-active"><span class="chat-status-dot"></span> Devam Ediyor</span>';
+    } else if (order.status === 'tamamlandi') {
+      statusHTML = '<span class="status-pill status-done">✅ Tamamlandı</span>';
+    }
+
+    const prog = order.status === 'tamamlandi' ? 100 : (order.progress || 0);
+
+    // Ekstra etiketler
+    const tags = [];
+    if (order.isDuo) tags.push('👥 Duo Boost');
+    if (order.isYayin) tags.push('📺 Canlı Yayın');
+    if (order.isExpress) tags.push('⚡ VIP Ekspres');
+    if (order.isOffline) tags.push('🕶️ Çevrimdışı');
+    if (order.isAgent && order.agents && order.agents.length) tags.push('🎯 Ajanlar: ' + order.agents.join(', '));
+    if (order.preferredBooster) tags.push('⭐ Seçilen Booster: ' + order.preferredBooster);
+    if (order.paymentMethod) tags.push('💳 ' + order.paymentMethod);
+
+    // Yorum alanı (Sadece tamamlanan siparişler için)
+    let reviewSection = '';
+    if (order.status === 'tamamlandi') {
+      if (order.reviewed) {
+        const starsStr = '★'.repeat(order.rating || 5) + '☆'.repeat(5 - (order.rating || 5));
+        reviewSection = `
+          <div style="margin-top:12px;padding:10px 14px;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.35);border-radius:8px;font-size:13px;color:#4ade80;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span>✅ Değerlendirmeniz alındı ve ana sayfada yayınlandı!</span>
+            <span style="color:var(--gold);letter-spacing:2px;font-size:15px;">${starsStr}</span>
+          </div>
+        `;
+      } else {
+        reviewSection = `
+          <div class="review-box-inline" id="reviewBox_${cleanId}" style="display:none;margin-top:14px;padding:16px;background:rgba(10,16,24,0.9);border:1px solid rgba(251,191,36,0.4);border-radius:10px;">
+            <div style="font-family:'Teko',sans-serif;font-size:22px;color:#fff;margin-bottom:6px;">⭐ BOOSTER'INI DEĞERLENDİR (${escapeHTML(order.booster || 'DORUKU')})</div>
+            <div class="star-picker" id="starPicker_${cleanId}" data-rating="5" style="margin-bottom:10px;">
+              <button type="button" class="star-btn active" onclick="setOrderRating('${cleanId}', 1)">★</button>
+              <button type="button" class="star-btn active" onclick="setOrderRating('${cleanId}', 2)">★</button>
+              <button type="button" class="star-btn active" onclick="setOrderRating('${cleanId}', 3)">★</button>
+              <button type="button" class="star-btn active" onclick="setOrderRating('${cleanId}', 4)">★</button>
+              <button type="button" class="star-btn active" onclick="setOrderRating('${cleanId}', 5)">★</button>
+              <span style="margin-left:8px;font-size:13px;color:#fbbf24;font-weight:700;" id="starLabel_${cleanId}">5 / 5 Harika!</span>
+            </div>
+            <textarea id="reviewText_${cleanId}" placeholder="Deneyiminizi kısaca paylaşın... (Örn: Çok hızlı ve güvenliydi, tavsiye ederim!)" maxlength="240" style="min-height:76px;margin-bottom:10px;"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button type="button" class="btn sm s" onclick="toggleReviewBox('${cleanId}')">İptal</button>
+              <button type="button" class="btn sm" onclick="submitOrderReview('${escapeHTML(order.id)}')">⭐ Yorumu Yayınla</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div class="feature-card my-order-card ${order.status === 'aktif' ? 'is-active-order' : ''}" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="order-pool-badge" style="font-size:13px;">${escapeHTML(order.id)}</span>
+              ${statusHTML}
+              <span style="font-size:12px;color:var(--m);">📅 ${escapeHTML(order.date || '')}</span>
+            </div>
+            <h3 style="margin:8px 0 2px;font-size:28px;color:#fff;">
+              ${escapeHTML(order.curRank)} <span style="color:var(--r);">➔</span> ${escapeHTML(order.tgtRank)}
+            </h3>
+            <div style="font-size:13px;color:var(--m);">
+              🎮 Riot ID: <b style="color:#fff;">${escapeHTML(order.riotId)}</b> •
+              ⚔️ Booster: <b style="color:${order.booster ? '#4ade80' : '#fbbf24'};">${order.booster ? escapeHTML(order.booster) : 'Havuzda Atama Bekleniyor'}</b> •
+              ⏱️ Süre: <b style="color:#fff;">${escapeHTML(order.time || '1-2 Gün')}</b>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:11px;color:var(--m);display:block;text-transform:uppercase;">Toplam Tutar</span>
+            <span class="price-tag" style="font-size:30px;">${escapeHTML(order.price)}</span>
+          </div>
+        </div>
+
+        ${tags.length ? `
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            ${tags.map(t => `<span style="font-size:11.5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:3px 9px;border-radius:6px;color:#cbd5e1;">${escapeHTML(t)}</span>`).join('')}
+          </div>
+        ` : ''}
+
+        <!-- Alınan Galibiyet -->
+        <div style="margin-bottom:14px;padding:10px 14px;background:rgba(74,222,128,0.07);border:1px solid rgba(74,222,128,0.22);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+          <span class="mut">🏆 Alınan Galibiyet</span>
+          <b style="color:#4ade80;">${order.progress || 0} Win</b>
+        </div>
+
+        <!-- İşlem Butonları -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          ${order.booster ? `<button type="button" class="btn sm" style="background:#2563eb;box-shadow:0 0 15px rgba(37,99,235,0.4);" onclick="openOrderChat('${escapeHTML(order.id)}', 'customer')">💬 Booster ile Canlı Sohbet</button>` : `<span style="font-size:12.5px;color:#fbbf24;display:inline-flex;align-items:center;">⏳ Booster siparişi üstüne aldığında canlı sohbet açılacak.</span>`}
+          ${(order.status === 'tamamlandi' && !order.reviewed) ? `<button type="button" class="btn sm" style="background:linear-gradient(135deg,#f59e0b,#d97706);" onclick="toggleReviewBox('${cleanId}')">⭐ Puan Ver &amp; Yorum Yap</button>` : ''}
+        </div>
+
+        ${reviewSection}
+      </div>
+    `;
+  }).join('');
+}
+
+window.toggleReviewBox = function(cleanId) {
+  const box = document.getElementById('reviewBox_' + cleanId);
+  if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+};
+
+window.setOrderRating = function(cleanId, rating) {
+  const picker = document.getElementById('starPicker_' + cleanId);
+  const label = document.getElementById('starLabel_' + cleanId);
+  if (!picker) return;
+  picker.dataset.rating = rating;
+  picker.querySelectorAll('.star-btn').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx < rating);
+  });
+  const texts = ['', '1 / 5 Zayıf', '2 / 5 Orta', '3 / 5 İyi', '4 / 5 Çok İyi', '5 / 5 Harika!'];
+  if (label) label.textContent = texts[rating] || '';
+};
+
+window.submitOrderReview = async function(orderId) {
+  const cleanId = orderId.replace('#', '');
+  const picker = document.getElementById('starPicker_' + cleanId);
+  const textEl = document.getElementById('reviewText_' + cleanId);
+  const rating = parseInt(picker ? picker.dataset.rating : '5', 10) || 5;
+  const text = textEl ? textEl.value.trim() : '';
+
+  if (text.length < 5) {
+    await DorukUI.alert('⚠️ Lütfen en az 5 karakterlik kısa bir yorum yazın.', { title: 'YORUM ÇOK KISA' });
+    if (textEl) textEl.focus();
+    return;
+  }
+
+  const order = cachedMyOrders.find(o => o.id === orderId);
+  if (!order) return;
+
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    const res = await window.DorukDB.addReview({
+      orderId: order.id,
+      user: order.user,
+      booster: order.booster || 'DORUKU',
+      route: `${order.curRank} → ${order.tgtRank}`,
+      rating,
+      text
+    });
+    if (!res.ok) {
+      await DorukUI.alert('❌ Yorum kaydedilemedi: ' + (res.error || 'Hata oluştu.'), { title: 'KAYIT HATASI' });
+      return;
+    }
+  }
+
+  await DorukUI.alert('⭐ Teşekkürler! Yorumunuz veritabanına kaydedildi, ana sayfada yayınlandı ve booster puanı güncellendi.', { title: 'YORUM YAYINLANDI', type: 'success' });
+  renderMyOrders();
+};
+
+// Canlı Realtime Aboneliği (Booster güncelleme yapınca anında yenile)
+document.addEventListener('DOMContentLoaded', () => {
+  initCustomerOrdersPage();
+  if (window.DorukDB && window.DorukDB.isReady() && !ordersRealtimeSub) {
+    ordersRealtimeSub = window.DorukDB.subscribeOrders(() => {
+      renderMyOrders();
+    });
+  }
+});
+</script>
+</body>
+</html>

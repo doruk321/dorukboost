@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Elo Boost">
+<meta property="og:title" content="DORUK ELO BOOST — Booster Yönetim Paneli">
+<meta property="og:description" content="Doruk Elo Boost booster yönetim ve canlı sipariş havuzu paneli.">
+<meta property="og:image" content="jett-sol-opt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Doruk Elo Boost booster yönetim ve canlı sipariş havuzu paneli.">
+<title>DORUK ELO BOOST — Booster Yönetim Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<!-- ═══ HEADER ═══ -->
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ELO BOOST</span></h1>
+  </a>
+</header>
+
+<main>
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html">👤 Giriş / İletişim</a>
+    <a href="booster-panel.html" class="on">🛡️ Booster Paneli</a>
+  </nav>
+
+  <!-- ═══ 1. BOOSTER GİRİŞ KAPISI (GİRİŞ YAPILMAMIŞSA GÖRÜNÜR) ═══ -->
+  <section class="panel-box reveal" id="boosterAuthGate" style="max-width:540px;margin:30px auto;text-align:center;">
+    <span style="font-size:50px;display:block;margin-bottom:12px;filter:drop-shadow(0 0 15px var(--r-glow));">🛡️</span>
+    <span class="hero-tag" style="border-color:var(--r);color:#ff8590;">YETKİLİ PERSONEL ALANI</span>
+    <h2 style="font-family:'Teko',sans-serif;font-size:36px;color:#fff;margin:10px 0 6px;">BOOSTER GİRİŞİ GEREKLİ</h2>
+    <p class="mut" style="font-size:13.5px;line-height:1.6;margin-bottom:22px;">
+      Bu panel müşteri hesap ve şifre bilgilerini içerdiğinden sadece onaylı <b>Doruk Elo Boost</b> booster kadrosuna açıktır.
+    </p>
+
+    <div id="customerSessionBlock" style="display:none;background:rgba(255,70,85,0.12);border:1.5px solid var(--r);border-radius:12px;padding:20px;margin-bottom:18px;text-align:center;">
+      <span style="font-size:34px;display:block;margin-bottom:8px;">🚫</span>
+      <h3 style="font-family:'Teko',sans-serif;font-size:26px;color:#fff;margin:0 0 6px;">MÜŞTERİ OTURUMU AÇIK</h3>
+      <p class="mut" style="font-size:13px;line-height:1.6;margin:0 0 14px;">
+        Şu anda <b id="blockedCustomerName" style="color:#fff;"></b> adlı müşteri hesabıyla giriş yapmış durumdasınız. Aynı anda hem müşteri hem booster oturumu açılamaz.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="siparislerim.html" class="btn sm s">📦 Siparişlerime Dön</a>
+        <button type="button" class="btn sm" onclick="switchFromCustomerToBooster()">🚪 Müşteri Çıkışı Yap &amp; Booster Girişini Aç</button>
+      </div>
+    </div>
+
+    <form id="boosterLoginForm" onsubmit="handleBoosterLogin(event)" style="display:flex;flex-direction:column;gap:14px;text-align:left;">
+      <div>
+        <label for="bUser">Booster Kod Adınız</label>
+        <select id="bUser" required>
+          <option value="DORUKU">DORUKU (Radyant • Baş Booster / Kurucu)</option>
+          <option value="GOKOMEISTER">GOKOMEISTER (Radyant • Controller)</option>
+          <option value="KAPAKOULAK">KAPAKOULAK (Ölümsüzlük 3 • Duelist)</option>
+          <option value="WAW">WAW (Ölümsüzlük 3 • Duelist)</option>
+          <option value="DOMINATE">DOMINATE (Ölümsüzlük 3 • Duelist)</option>
+        </select>
+      </div>
+      <div>
+        <label for="bPass">Booster Güvenlik PIN / Şifresi</label>
+        <input type="password" id="bPass" placeholder="••••••••" required>
+        <small class="mut" style="font-size:11.5px;display:block;margin-top:5px;">🔒 Onaylı booster kadrosuna tanımlanan güvenlik PIN kodunuzu girin.</small>
+      </div>
+      <div id="boosterLoginError" style="display:none;color:#f87171;font-size:13px;font-weight:600;padding:10px;background:rgba(239,68,68,0.15);border:1px solid #ef4444;border-radius:8px;text-align:center;">
+        ❌ Hatalı şifre! Bu panel sadece onaylı booster kadromuza aittir.
+      </div>
+      <button type="submit" class="btn" style="width:100%;margin-top:6px;">🛡️ Booster Paneline Güvenli Giriş Yap</button>
+    </form>
+  </section>
+
+  <!-- ═══ 2. BOOSTER YÖNETİM PANELİ (SADECE GİRİŞ YAPILINCA AÇILIR) ═══ -->
+  <div id="boosterDashboardView" style="display:none;">
+
+    <!-- ═══ BOOSTER PROFİL KARTI ═══ -->
+    <section class="booster-header-card reveal">
+      <div class="booster-profile-meta">
+        <img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/27/largeicon.png" alt="Radyant" class="booster-avatar-large">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <h2 style="margin:0;font-family:'Teko',sans-serif;font-size:32px;color:#fff;line-height:1;" id="boosterCurrentName">DORUKU</h2>
+            <span class="badge-role">RADYANT • YETKİLİ BOOSTER</span>
+          </div>
+          <div style="font-size:13.5px;color:var(--m);">
+            <span>TR Sunucusu #42</span> • 
+            <span class="booster-status-pill" id="boosterStatusPill">
+              <span class="chat-status-dot"></span>
+              <span id="boosterStatusText">Aktif • Maç Kabul Ediyor</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="admin.html" class="btn sm" id="adminPanelShortcut" style="display:none;background:linear-gradient(135deg,#f59e0b,#d97706);">👑 Admin Paneli</a>
+        <button type="button" class="btn sm s" id="statusToggleBtn" onclick="toggleBoosterStatus()">Durumu Değiştir</button>
+        <button type="button" class="btn sm" style="background:#b91c1c;" onclick="handleBoosterLogout()">🚪 Booster Çıkışı</button>
+      </div>
+    </section>
+
+  <!-- ═══ İSTATİSTİKLER ═══ -->
+  <div class="stats-grid reveal">
+    <div class="stat-item">
+      <span class="stat-icon">🏆</span>
+      <span class="stat-num" id="statCompleted">142</span>
+      <span class="stat-label">Tamamlanan Maç</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">📈</span>
+      <span class="stat-num">%88</span>
+      <span class="stat-label">Kazanma Oranı (Winrate)</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">💰</span>
+      <span class="stat-num" id="statEarned">24.850 ₺</span>
+      <span class="stat-label">Toplam Kazanç</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">⏳</span>
+      <span class="stat-num" id="statAvailable" style="color:#4ade80;">3.420 ₺</span>
+      <span class="stat-label">Çekilebilir Bakiye</span>
+    </div>
+  </div>
+
+  <!-- ═══ DEVAM EDEN AKTİF SİPARİŞ ALANI ═══ -->
+  <section class="panel-box reveal" id="activeOrderSection">
+    <h2 class="section-title">⚔️ ÜZERİMDEKİ AKTİF SİPARİŞ</h2>
+    <div id="activeOrderContent">
+      <!-- JavaScript tarafından dinamik doldurulur -->
+    </div>
+  </section>
+
+  <!-- ═══ BEKLEYEN SİPARİŞ HAVUZU ═══ -->
+  <section class="panel-box reveal">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <h2 class="section-title" style="margin:0;">📋 SİPARİŞ HAVUZU (BEKLEYEN İŞLER)</h2>
+      <button type="button" class="btn sm s" onclick="refreshPoolUI()">🔄 Havuzu Yenile</button>
+    </div>
+    <p class="mut" style="margin:0 0 16px;font-size:13.5px;">Müşterilerin sipariş sayfasından oluşturduğu canlı sipariş havuzu. Üzerinize aldığınız anda müşterinin Riot kullanıcı adı ve şifresi yukarıdaki aktif panele yüklenir.</p>
+    
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Sipariş No</th>
+            <th>Müşteri</th>
+            <th>Hedef Aralık</th>
+            <th>Paket Türü</th>
+            <th>Tahmini Süre</th>
+            <th>Tutar / Hakediş</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="poolTableBody">
+          <!-- Canlı Siparişler JavaScript tarafından eklenir -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══ BAKİYE ÇEKİM TALEBİ ═══ -->
+  <section class="panel-box reveal" style="margin-bottom:0;">
+    <h2 class="section-title">💸 BAKİYE ÇEKİM TALEBİ (IBAN)</h2>
+    <form onsubmit="handleWithdraw(event)">
+      <div class="g">
+        <div>
+          <label for="w-method">Ödeme Yöntemi</label>
+          <select id="w-method" required>
+            <option value="iban" selected>🏦 Banka Havale / EFT / FAST (IBAN)</option>
+          </select>
+        </div>
+        <div>
+          <label for="w-amount">Çekilecek Tutar (Mevcut: <span id="withdrawAvailText">0 ₺</span>)</label>
+          <input type="number" id="w-amount" placeholder="Örn: 500" min="100" required>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="w-account">IBAN Numaranız &amp; Ad Soyad</label>
+          <input id="w-account" placeholder="TR00 0000 0000 0000 0000 0000 00 — Ad Soyad" required>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <button type="submit" class="btn" style="width:100%;">💰 IBAN Çekim Talebi Oluştur</button>
+      </div>
+    </form>
+  </section>
+  </div><!-- /boosterDashboardView -->
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+
+<a href="#top" class="back-top" id="backTop" title="Yukarı Çık">↑</a>
+
+<!-- Auth & Chat Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+
+<script>
+// ═══ DİNAMİK SİPARİŞ & HAVUZ YÖNETİM SİSTEMİ ═══
+
+// Varsayılan Siparişler (Eğer localStorage boşsa)
+const DEFAULT_ORDERS = [
+  {
+    id: '#1048',
+    user: 'ErenTR',
+    riotId: 'Eren#34TR',
+    riotUser: 'erenval34',
+    riotPass: 'eren2026!',
+    curRank: 'Demir 1',
+    tgtRank: 'Bronz 1',
+    isDuo: false,
+    isYayin: false,
+    contact: '0532 111 2233',
+    notes: 'Jett veya Reyna oynanmasını rica ediyorum.',
+    price: '240,00 ₺',
+    time: '1 Gün',
+    date: '14.11.2026 14:20',
+    status: 'bekliyor',
+    progress: 0,
+    booster: null
+  },
+  {
+    id: '#1049',
+    user: 'KaanPro',
+    riotId: 'Kaan#TR1',
+    riotUser: 'kaan_gamer',
+    riotPass: 'kaanval99',
+    curRank: 'Platin 2',
+    tgtRank: 'Elmas 1',
+    isDuo: true,
+    isYayin: false,
+    contact: '0544 555 6677',
+    notes: 'Akşam 20:00 sonrası müsaitim, Duo oynayalım.',
+    price: '600,00 ₺',
+    time: '2 Gün',
+    date: '14.11.2026 16:45',
+    status: 'bekliyor',
+    progress: 0,
+    booster: null
+  }
+];
+
+let cachedPoolOrders = [];
+let boosterRealtimeSub = null;
+
+async function fetchAllOrders() {
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    const dbOrders = await window.DorukDB.getOrders();
+    cachedPoolOrders = dbOrders;
+    return dbOrders;
+  }
+  const data = localStorage.getItem('doruk_orders');
+  if (!data) {
+    localStorage.setItem('doruk_orders', JSON.stringify(DEFAULT_ORDERS));
+    cachedPoolOrders = DEFAULT_ORDERS;
+    return DEFAULT_ORDERS;
+  }
+  try { cachedPoolOrders = JSON.parse(data); return cachedPoolOrders; } catch (e) { return DEFAULT_ORDERS; }
+}
+
+// Gerçek Veritabanı Bakiye ve Hakediş Hesabı
+let boosterBalance = 0;
+let totalEarned = 0;
+let completedCount = 0;
+
+function updateBalanceUI() {
+  document.getElementById('statAvailable').textContent = boosterBalance.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
+  document.getElementById('withdrawAvailText').textContent = boosterBalance.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
+  document.getElementById('statEarned').textContent = totalEarned.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
+  document.getElementById('statCompleted').textContent = completedCount;
+}
+
+// Tüm Paneli Yeniden Çizme (Canlı Supabase Verisi)
+async function renderDashboard() {
+  const orders = await fetchAllOrders();
+  const currentBooster = localStorage.getItem('doruk_booster_auth') || 'DORUKU';
+
+  // Gerçek İstatistikler: Bu booster'ın tamamladığı siparişler ve çekimler
+  const myCompleted = orders.filter(o => o.status === 'tamamlandi' && o.booster && o.booster.toUpperCase() === currentBooster.toUpperCase());
+  completedCount = myCompleted.length;
+  totalEarned = myCompleted.reduce((sum, o) => {
+    const p = o.priceNum || (parseInt(String(o.price || '0').replace(/[^\d]/g, ''), 10) / 100) || 0;
+    return sum + p;
+  }, 0);
+
+  let withdrawnTotal = 0;
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    const wList = await window.DorukDB.getWithdrawals(currentBooster);
+    withdrawnTotal = wList.reduce((sum, w) => sum + Number(w.amount || 0), 0);
+  }
+  boosterBalance = Math.max(0, totalEarned - withdrawnTotal);
+  updateBalanceUI();
+
+  // 1. ÜZERİMDEKİ AKTİF SİPARİŞİ BUL (Bu booster'a ait olan)
+  const activeOrder = orders.find(o => o.status === 'aktif' && (!o.booster || o.booster.toUpperCase() === currentBooster.toUpperCase()));
+  const activeContainer = document.getElementById('activeOrderContent');
+
+  if (activeOrder) {
+    activeContainer.innerHTML = `
+      <div class="feature-card" style="padding:24px;border-color:var(--r);box-shadow:0 0 25px rgba(255,70,85,0.2);">
+        <!-- Başlık & Müşteri Bilgisi -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:16px;">
+          <div>
+            <span class="order-pool-badge">Sipariş ${activeOrder.id}</span>
+            <span style="display:inline-block;margin-left:8px;font-size:12px;color:#4ade80;font-weight:700;">● OYUNDA / AKTİF</span>
+            <h3 style="margin:6px 0;font-size:28px;">${escapeHTML(activeOrder.curRank)} ➔ ${escapeHTML(activeOrder.tgtRank)}</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--m);">
+              Müşteri: <b style="color:#fff;">${escapeHTML(activeOrder.user)}</b> • Hizmet: <b style="color:var(--r);">${activeOrder.isDuo ? '👥 Duo Boost' : '👤 Tekli Boost'}${activeOrder.isYayin ? ' + 📺 Canlı Yayın' : ''}</b> • Tutar: <b style="color:#4ade80;">${activeOrder.price}</b>
+            </p>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:12px;color:var(--m);display:block;">Sipariş Tarihi</span>
+            <b style="color:#fff;font-size:14px;">${activeOrder.date}</b>
+          </div>
+        </div>
+
+        <!-- 🔑 GERÇEK HESAP GİRİŞ BİLGİLERİ KUTUSU (GİZLİ ŞİFRE & KOPYALAMA) -->
+        <div class="account-cred-box">
+          <div class="cred-item">
+            <span class="cred-label">Riot Oyun İçi ID:</span>
+            <div class="cred-value">
+              <span>${escapeHTML(activeOrder.riotId)}</span>
+              <button type="button" class="cred-copy-btn" onclick="copyText('${escapeHTML(activeOrder.riotId)}')">Kopyala</button>
+            </div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-label">Riot Giriş Kullanıcı Adı:</span>
+            <div class="cred-value">
+              <span>${escapeHTML(activeOrder.riotUser)}</span>
+              <button type="button" class="cred-copy-btn" onclick="copyText('${escapeHTML(activeOrder.riotUser)}')">Kopyala</button>
+            </div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-label">Riot Hesap Şifresi:</span>
+            <div class="cred-value">
+              <span id="pwdDisplay">••••••••</span>
+              <div>
+                <button type="button" class="cred-copy-btn" onclick="togglePasswordVisibility('${escapeHTML(activeOrder.riotPass)}')">Göster</button>
+                <button type="button" class="cred-copy-btn" onclick="copyText('${escapeHTML(activeOrder.riotPass)}')">Kopyala</button>
+              </div>
+            </div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-label">İletişim / Tel:</span>
+            <div class="cred-value">
+              <span>${escapeHTML(activeOrder.contact)}</span>
+              <button type="button" class="cred-copy-btn" onclick="copyText('${escapeHTML(activeOrder.contact)}')">Kopyala</button>
+            </div>
+          </div>
+        </div>
+
+        ${activeOrder.notes ? `
+          <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#cbd5e1;">
+            💬 <b>Müşteri Notu:</b> ${escapeHTML(activeOrder.notes)}
+          </div>
+        ` : ''}
+
+        <!-- Galibiyet Sayacı -->
+        <div style="margin:14px 0 18px;padding:12px 16px;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.3);border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13.5px;color:#cbd5e1;font-weight:600;">🏆 Bu Siparişte Alınan Galibiyet</span>
+          <span style="color:#4ade80;font-weight:800;font-family:'Teko',sans-serif;font-size:26px;line-height:1;" id="progressWinText">${activeOrder.progress || 0} Win</span>
+        </div>
+
+        <!-- İşlem Butonları -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn sm" onclick="addWinToActive('${activeOrder.id}')">🏆 +1 Galibiyet</button>
+          <button type="button" class="btn sm" style="background:#16a34a;" onclick="completeActiveOrder('${activeOrder.id}')">✅ Siparişi Tamamla &amp; Teslim Et</button>
+          <button type="button" class="btn sm" style="background:#2563eb;box-shadow:0 0 15px rgba(37,99,235,0.4);" onclick="openOrderChat('${activeOrder.id}', 'booster')">💬 Müşteri ile Canlı Sohbet</button>
+          <button type="button" class="btn sm s" onclick="releaseOrderToPool('${activeOrder.id}')">↩️ Havuza Geri Bırak</button>
+          <button type="button" class="btn sm s" onclick="window.openLiveChat && window.openLiveChat()">💬 Genel Destek</button>
+        </div>
+      </div>
+    `;
+  } else {
+    activeContainer.innerHTML = `
+      <div class="feature-card" style="text-align:center;padding:34px 20px;">
+        <span style="font-size:40px;display:block;margin-bottom:10px;">🛡️</span>
+        <h3 style="margin:0 0 6px;">Şu Anda Üzerinizde Aktif Sipariş Yok!</h3>
+        <p class="mut" style="margin:0 auto 18px;max-width:500px;font-size:14px;">Aşağıdaki sipariş havuzundan müşterilerin oluşturduğu yeni siparişleri inceleyip üzerinize alabilirsiniz.</p>
+        <a href="#poolTableBody" class="btn sm">Sipariş Havuzuna Göz At ➔</a>
+      </div>
+    `;
+  }
+
+  // 2. BEKLEYEN SİPARİŞ HAVUZUNU LİSTELE
+  const poolBody = document.getElementById('poolTableBody');
+  const poolOrders = orders.filter(o => o.status === 'bekliyor');
+
+  if (poolOrders.length === 0) {
+    poolBody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center;padding:30px;color:var(--m);">
+          Şu anda havuzda bekleyen sipariş yok. Müşteriler <a href="siparis.html" style="color:var(--r);font-weight:700;">Sipariş Sayfasından</a> sipariş verdiğinde anında buraya düşecektir.
+        </td>
+      </tr>
+    `;
+  } else {
+    poolBody.innerHTML = poolOrders.map(order => `
+      <tr id="order-row-${order.id.replace('#', '')}">
+        <td><span class="order-pool-badge">${order.id}</span></td>
+        <td><b>${escapeHTML(order.user)}</b></td>
+        <td><span class="t-rank">${escapeHTML(order.curRank)} ➔ ${escapeHTML(order.tgtRank)}</span></td>
+        <td>
+          ${order.isDuo ? '<b style="color:var(--r);">Duo Boost</b>' : 'Tekli Boost'}${order.isYayin ? ' + Canlı Yayın' : ''}${order.isExpress ? ' • <b style="color:#fbbf24;">⚡ Ekspres</b>' : ''}
+          ${order.preferredBooster ? `<div style="margin-top:4px;"><span style="background:rgba(251,191,36,0.18);border:1px solid #fbbf24;color:#fbbf24;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;">⭐ Özel: ${escapeHTML(order.preferredBooster)}</span></div>` : ''}
+        </td>
+        <td>${escapeHTML(order.time || '1 - 2 Gün')}</td>
+        <td><b style="color:#4ade80;">${escapeHTML(order.price)}</b></td>
+        <td>
+          <button type="button" class="btn sm" onclick="claimOrder('${order.id}')">Siparişi Al ⚔️</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+}
+
+// Siparişi Üzerine Alma Fonksiyonu (Supabase)
+async function claimOrder(orderId) {
+  const orders = cachedPoolOrders.length ? cachedPoolOrders : await fetchAllOrders();
+  const activeBooster = localStorage.getItem('doruk_booster_auth') || 'DORUKU';
+  const alreadyActive = orders.find(o => o.status === 'aktif' && (!o.booster || o.booster.toUpperCase() === activeBooster.toUpperCase()));
+
+  if (alreadyActive) {
+    await DorukUI.alert(
+      `⚠️ Zaten üzerinizde devam eden aktif bir sipariş var (${alreadyActive.id})!\nLütfen önce onu tamamlayın veya havuza geri bırakın.`,
+      { title: 'AKTİF SİPARİŞİNİZ VAR' }
+    );
+    return;
+  }
+
+  const target = orders.find(o => o.id === orderId);
+  if (!target) return;
+
+  if (await DorukUI.confirm(
+    `⚔️ ${target.id} numaralı siparişi (${target.curRank} ➔ ${target.tgtRank}) üzerinize almak istiyor musunuz?\nMüşteri hesap bilgileri doğrudan panelinize yüklenecektir.`,
+    { title: 'SİPARİŞİ ÜZERİNE AL', okText: 'ÜZERİME AL', cancelText: 'VAZGEÇ', type: 'info' }
+  )) {
+    if (window.DorukDB && window.DorukDB.isReady()) {
+      await window.DorukDB.updateOrder(target.id, { status: 'aktif', booster: activeBooster });
+      await window.DorukDB.sendMessage({
+        orderId: target.id,
+        sender: 'system',
+        senderName: 'Sistem',
+        text: `⚔️ Booster ${activeBooster} siparişi üzerine aldı. Canlı sohbet hattı aktif!`
+      });
+      await window.DorukDB.sendMessage({
+        orderId: target.id,
+        sender: 'booster',
+        senderName: `${activeBooster} (Booster)`,
+        text: `Selam ${target.user}! Siparişini devraldım, maçlara başlıyorum. Hazır olduğunda buradan konuşabiliriz.`
+      });
+    }
+
+    await renderDashboard();
+    DorukUI.toast(`⚔️ Sipariş ${target.id} üzerinize alındı! Müşteri ile canlı sohbet hattı açıldı.`, { title: 'SİPARİŞ ALINDI', type: 'success' });
+    window.scrollTo({ top: document.getElementById('activeOrderSection').offsetTop - 80, behavior: 'smooth' });
+  }
+}
+
+// Aktif Siparişe Win Ekleme (Supabase)
+async function addWinToActive(orderId) {
+  const orders = cachedPoolOrders.length ? cachedPoolOrders : await fetchAllOrders();
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+
+  const newWins = (order.progress || 0) + 1;
+
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    await window.DorukDB.updateOrder(order.id, { progress: newWins });
+    await window.DorukDB.sendMessage({
+      orderId: order.id,
+      sender: 'system',
+      senderName: 'Sistem',
+      text: `🏆 Booster +1 galibiyet aldı! Bu siparişte toplam: ${newWins} Win`
+    });
+  }
+
+  await renderDashboard();
+  DorukUI.toast(`⚔️ +1 Galibiyet işlendi! Bu siparişte toplam: ${newWins} Win`, { title: 'GALİBİYET KAYDEDİLDİ', type: 'success' });
+}
+
+// Siparişi Tamamlama (Supabase)
+async function completeActiveOrder(orderId) {
+  const orders = cachedPoolOrders.length ? cachedPoolOrders : await fetchAllOrders();
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+
+  if (await DorukUI.confirm(
+    `🏆 ${order.id} numaralı siparişin tamamlandığını ve hedef rütbeye ulaşıldığını onaylıyor musunuz?`,
+    { title: 'SİPARİŞİ TAMAMLA', okText: 'TESLİM ET', cancelText: 'İPTAL', type: 'success' }
+  )) {
+    if (window.DorukDB && window.DorukDB.isReady()) {
+      await window.DorukDB.updateOrder(order.id, { status: 'tamamlandi' });
+      await window.DorukDB.sendMessage({
+        orderId: order.id,
+        sender: 'system',
+        senderName: 'Sistem',
+        text: `🎉 TEBRİKLER! Sipariş ${order.id} hedef rütbeye (${order.tgtRank}) başarıyla ulaştı ve müşteriye teslim edildi!`
+      });
+    }
+
+    const cleanPrice = parseInt(String(order.price).replace(/[^\d]/g, ''), 10) / 100 || 500;
+    boosterBalance += cleanPrice;
+    completedCount += 1;
+    localStorage.setItem('doruk_booster_balance', boosterBalance);
+    localStorage.setItem('doruk_completed_count', completedCount);
+
+    await renderDashboard();
+    await DorukUI.alert(
+      `🏆 Sipariş başarıyla tamamlandı ve müşteriye teslim edildi!\nHakediş bakiyenize +${cleanPrice.toLocaleString('tr-TR')} ₺ eklendi.`,
+      { title: 'SİPARİŞ TESLİM EDİLDİ', type: 'success' }
+    );
+  }
+}
+
+// Havuza Geri Bırakma (Supabase)
+async function releaseOrderToPool(orderId) {
+  if (await DorukUI.confirm('⚠️ Bu siparişi havuza geri bırakmak istediğinize emin misiniz?', {
+    title: 'HAVUZA GERİ BIRAK',
+    okText: 'GERİ BIRAK',
+    cancelText: 'İPTAL',
+    danger: true
+  })) {
+    if (window.DorukDB && window.DorukDB.isReady()) {
+      await window.DorukDB.updateOrder(orderId, { status: 'bekliyor', booster: null });
+    }
+    await renderDashboard();
+    DorukUI.toast('🔄 Sipariş havuza geri bırakıldı.', { title: 'HAVUZA AKTARILDI', type: 'info' });
+  }
+}
+
+// Şifre Göster / Gizle
+let isPwdVisible = false;
+function togglePasswordVisibility(realPass) {
+  const display = document.getElementById('pwdDisplay');
+  isPwdVisible = !isPwdVisible;
+  if (isPwdVisible) {
+    display.textContent = realPass;
+    display.style.color = '#ff4655';
+    display.style.fontWeight = 'bold';
+  } else {
+    display.textContent = '••••••••';
+    display.style.color = '#fff';
+    display.style.fontWeight = 'normal';
+  }
+}
+
+// Metin Kopyalama
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    DorukUI.toast(`📋 Kopyalandı: ${text}`, { type: 'success', duration: 2400 });
+  }).catch(() => {
+    DorukUI.prompt('Bilgiyi kopyalayın:', { title: 'KOPYALA', icon: '📋', defaultValue: text, okText: 'TAMAM' });
+  });
+}
+
+// Booster Durum Değiştirme
+let isOnline = true;
+function toggleBoosterStatus() {
+  isOnline = !isOnline;
+  const pill = document.getElementById('boosterStatusPill');
+  const text = document.getElementById('boosterStatusText');
+  const toggleBtn = document.getElementById('statusToggleBtn');
+
+  if (isOnline) {
+    pill.style.borderColor = '#4ade80';
+    pill.style.color = '#4ade80';
+    text.textContent = 'Aktif • Maç Kabul Ediyor';
+    toggleBtn.textContent = 'Molaya Geç';
+  } else {
+    pill.style.borderColor = '#f87171';
+    pill.style.color = '#f87171';
+    text.textContent = 'Molada • Maç Almıyor';
+    toggleBtn.textContent = 'Aktif Ol';
+  }
+}
+
+// Havuzu Yenile Butonu
+function refreshPoolUI() {
+  renderDashboard();
+  DorukUI.toast('🔄 Sipariş havuzu güncellendi!', { type: 'info', duration: 2400 });
+}
+
+// Para Çekim Talebi (Supabase)
+async function handleWithdraw(e) {
+  e.preventDefault();
+  const amount = parseInt(document.getElementById('w-amount').value, 10);
+  const method = document.getElementById('w-method').value;
+  const accountInfo = document.getElementById('w-account').value.trim();
+
+  if (amount > boosterBalance) {
+    await DorukUI.alert(`❌ Yetersiz bakiye! Çekebileceğiniz maksimum tutar: ${boosterBalance} ₺`, { title: 'YETERSİZ BAKİYE' });
+    return;
+  }
+
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    const boosterName = localStorage.getItem('doruk_booster_auth') || 'DORUKU';
+    await window.DorukDB.createWithdrawal({ boosterName, method, amount, accountInfo });
+  }
+
+  boosterBalance -= amount;
+  localStorage.setItem('doruk_booster_balance', boosterBalance);
+  updateBalanceUI();
+
+  await DorukUI.alert(
+    `✅ ${amount.toLocaleString('tr-TR')} ₺ tutarındaki çekim talebiniz veritabanına kaydedildi! Ortalama 15 dakika içinde ${method.toUpperCase()} hesabınıza aktarılacaktır.`,
+    { title: 'ÇEKİM TALEBİ ALINDI', type: 'success' }
+  );
+  document.getElementById('w-amount').value = '';
+  document.getElementById('w-account').value = '';
+}
+
+function escapeHTML(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;'
+  }[tag] || tag));
+}
+
+// ═══ BOOSTER YETKİLENDİRME & GÜVENLİK KONTROLÜ ═══
+function checkBoosterAccess() {
+  const booster = localStorage.getItem('doruk_booster_auth');
+  const hasPin = !!(window.DorukDB && window.DorukDB.getStaffPin && window.DorukDB.getStaffPin());
+  const customer = (window.DorukAuth && window.DorukAuth.getUser()) || localStorage.getItem('doruk_boost_user') || sessionStorage.getItem('doruk_boost_user');
+  const gate = document.getElementById('boosterAuthGate');
+  const dash = document.getElementById('boosterDashboardView');
+  const blockBox = document.getElementById('customerSessionBlock');
+  const loginForm = document.getElementById('boosterLoginForm');
+
+  if (booster && hasPin) {
+    if (gate) gate.style.display = 'none';
+    if (dash) dash.style.display = 'block';
+    const bNameEl = document.getElementById('boosterCurrentName');
+    if (bNameEl) bNameEl.textContent = booster;
+    const admShortcut = document.getElementById('adminPanelShortcut');
+    if (admShortcut) admShortcut.style.display = (booster === 'DORUKU') ? 'inline-flex' : 'none';
+    renderDashboard();
+    if (window.DorukDB && window.DorukDB.isReady() && !boosterRealtimeSub) {
+      boosterRealtimeSub = window.DorukDB.subscribeOrders(() => renderDashboard());
+    }
+  } else {
+    if (gate) gate.style.display = 'block';
+    if (dash) dash.style.display = 'none';
+
+    if (customer) {
+      if (blockBox) {
+        blockBox.style.display = 'block';
+        const nameEl = document.getElementById('blockedCustomerName');
+        if (nameEl) nameEl.textContent = customer;
+      }
+      if (loginForm) loginForm.style.display = 'none';
+    } else {
+      if (blockBox) blockBox.style.display = 'none';
+      if (loginForm) loginForm.style.display = 'flex';
+    }
+  }
+}
+
+async function switchFromCustomerToBooster() {
+  if (await DorukUI.confirm('⚠️ Müşteri oturumunuz kapatılacak ve booster girişi açılacak. Onaylıyor musunuz?', {
+    title: 'OTURUM DEĞİŞİKLİĞİ',
+    okText: 'ONAYLA',
+    cancelText: 'İPTAL'
+  })) {
+    localStorage.removeItem('doruk_boost_user');
+    sessionStorage.removeItem('doruk_boost_user');
+    window.location.reload();
+  }
+}
+
+async function handleBoosterLogin(e) {
+  e.preventDefault();
+  const customer = (window.DorukAuth && window.DorukAuth.getUser()) || localStorage.getItem('doruk_boost_user') || sessionStorage.getItem('doruk_boost_user');
+  if (customer) {
+    await DorukUI.alert('🚫 Önce müşteri oturumunuzu kapatmalısınız!', { title: 'OTURUM ÇAKIŞMASI' });
+    return;
+  }
+
+  const user = document.getElementById('bUser').value;
+  const pass = document.getElementById('bPass').value.trim();
+  const errBox = document.getElementById('boosterLoginError');
+  const submitBtn = document.querySelector('#boosterLoginForm button[type="submit"]');
+  const oldText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '⏳ Doğrulanıyor...'; }
+
+  // Sunucu taraflı (Supabase RPC) şifre doğrulama — şifre kaynak kodda bulunmaz
+  let isValid = false;
+  if (window.DorukDB && window.DorukDB.verifyBoosterPin) {
+    isValid = await window.DorukDB.verifyBoosterPin(pass);
+  }
+
+  if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = oldText; }
+
+  if (isValid) {
+    errBox.style.display = 'none';
+    if (window.DorukAuth && window.DorukAuth.setBooster) {
+      window.DorukAuth.setBooster(user);
+    } else {
+      localStorage.removeItem('doruk_boost_user');
+      sessionStorage.removeItem('doruk_boost_user');
+      localStorage.setItem('doruk_booster_auth', user);
+    }
+    await DorukUI.alert(`🛡️ Hoş geldin Yetkili Booster ${user}.\nKontrol paneli açılıyor.`, {
+      title: 'GİRİŞ BAŞARILI',
+      type: 'success',
+      okText: 'PANELE GİR'
+    });
+    window.location.reload();
+  } else {
+    errBox.style.display = 'block';
+  }
+}
+
+async function handleBoosterLogout() {
+  if (await DorukUI.confirm('🛡️ Booster oturumunuzu kapatmak istiyor musunuz?', {
+    title: 'OTURUMU KAPAT',
+    okText: 'ÇIKIŞ YAP',
+    cancelText: 'İPTAL',
+    danger: true
+  })) {
+    if (window.DorukDB && window.DorukDB.setStaffPin) window.DorukDB.setStaffPin('');
+    if (window.DorukAuth && window.DorukAuth.logoutBooster) {
+      window.DorukAuth.logoutBooster();
+    } else {
+      localStorage.removeItem('doruk_booster_auth');
+    }
+    await DorukUI.alert('🛡️ Booster oturumu kapatıldı. Giriş ekranına dönülüyor.', {
+      title: 'OTURUM KAPATILDI',
+      type: 'info'
+    });
+    window.location.reload();
+  }
+}
+
+// Sayfa ilk yüklendiğinde yetkiyi denetle
+document.addEventListener('DOMContentLoaded', checkBoosterAccess);
+
+// Scroll Reveal & Back to Top
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => { btn.classList.toggle('show', window.scrollY > 400); });
+</script>
+
+</body>
+</html>

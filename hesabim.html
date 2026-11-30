@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Doruk Elo Boost müşteri hesap, profil ve şifre ayarları.">
+<title>DORUK ELO BOOST — Hesabım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ELO BOOST</span></h1>
+  </a>
+</header>
+
+<main>
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html">👤 Giriş / İletişim</a>
+  </nav>
+
+  <!-- ═══ GİRİŞ KİLİDİ ═══ -->
+  <div id="accountGate" style="display:none;"></div>
+
+  <!-- ═══ HESABIM PANELİ ═══ -->
+  <div id="accountView" style="display:none;">
+    <!-- Profil Üst Kartı -->
+    <section class="booster-header-card reveal">
+      <div class="booster-profile-meta">
+        <div id="accAvatar" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--r-dark));border:2px solid #ff8590;box-shadow:0 0 18px var(--r-glow);display:flex;align-items:center;justify-content:center;font-family:'Teko',sans-serif;font-size:38px;font-weight:700;color:#fff;flex-shrink:0;">U</div>
+        <div>
+          <span class="badge-role">DOĞRULANMIŞ ÜYE</span>
+          <h2 style="margin:4px 0 2px;font-family:'Teko',sans-serif;font-size:34px;color:#fff;line-height:1;" id="accUsername">Kullanıcı</h2>
+          <div style="font-size:13px;color:var(--m);">
+            📧 <span id="accEmail" style="color:#cbd5e1;">Yükleniyor...</span> • 📅 Üyelik: <span id="accCreated">-</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="siparis.html#siparis-formu" class="btn sm">🚀 Yeni Sipariş</a>
+        <a href="siparislerim.html" class="btn sm s">📦 Siparişlerim</a>
+        <button type="button" class="btn sm" style="background:#b91c1c;" onclick="DorukAuth.logout()">🚪 Çıkış Yap</button>
+      </div>
+    </section>
+
+    <!-- İstatistikler -->
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <span class="stat-icon">📦</span>
+        <span class="stat-num" id="accTotalOrders">0</span>
+        <span class="stat-label">Toplam Sipariş</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⚔️</span>
+        <span class="stat-num" id="accActiveOrders" style="color:#4ade80;">0</span>
+        <span class="stat-label">Devam Ediyor</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🏆</span>
+        <span class="stat-num" id="accDoneOrders" style="color:#60a5fa;">0</span>
+        <span class="stat-label">Tamamlandı</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">💳</span>
+        <span class="stat-num" id="accTotalSpent" style="color:#fbbf24;">0 ₺</span>
+        <span class="stat-label">Toplam Harcama</span>
+      </div>
+    </div>
+
+    <!-- İki Sütun: Kayıtlı Riot ID & Şifre Değiştir -->
+    <div class="g" style="margin-bottom:24px;">
+      <!-- Sol: Hızlı Sipariş İçin Riot ID -->
+      <section class="panel-box reveal" style="margin-bottom:0;">
+        <h2 class="section-title">🎮 VALORANT PROFİLİM</h2>
+        <p class="mut" style="font-size:13px;margin:0 0 14px;">Riot ID ve etiketini buraya kaydedersen sipariş formunda otomatik olarak dolar *(şifren kaydedilmez)*.</p>
+        <form id="riotProfileForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="profRid">Riot Oyun İçi ID</label>
+            <input id="profRid" placeholder="Örn: Doruk" maxlength="24">
+          </div>
+          <div>
+            <label for="profTag">Etiket (#)</label>
+            <input id="profTag" placeholder="Örn: TR1" maxlength="6">
+          </div>
+          <div>
+            <label for="profPhone">İletişim / WhatsApp No (Opsiyonel)</label>
+            <input id="profPhone" placeholder="Örn: 0555 123 4567" maxlength="30">
+          </div>
+          <button type="submit" class="btn sm" style="width:100%;">💾 Bilgilerimi Kaydet</button>
+        </form>
+      </section>
+
+      <!-- Sağ: Gerçek Şifre Değiştirme -->
+      <section class="panel-box reveal" style="margin-bottom:0;">
+        <h2 class="section-title">🔐 ŞİFRE DEĞİŞTİR</h2>
+        <p class="mut" style="font-size:13px;margin:0 0 14px;">Hesap güvenliğin için şifreni istediğin zaman güncelleyebilirsin (en az 6 karakter).</p>
+        <form id="changePassForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="newPass1">Yeni Şifre</label>
+            <input type="password" id="newPass1" placeholder="En az 6 karakter" minlength="6" maxlength="32" required>
+          </div>
+          <div>
+            <label for="newPass2">Yeni Şifre (Tekrar)</label>
+            <input type="password" id="newPass2" placeholder="Yeni şifrenizi tekrar girin" minlength="6" maxlength="32" required>
+          </div>
+          <button type="submit" class="btn sm s" style="width:100%;">🔑 Şifremi Güncelle</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Son Siparişlerim Özeti -->
+    <section class="panel-box reveal" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 class="section-title" style="margin:0;">📦 SON SİPARİŞLERİM</h2>
+        <a href="siparislerim.html" class="btn sm s">Tümünü Gör ➔</a>
+      </div>
+      <div id="accRecentOrders" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+<a href="#top" class="back-top" id="backTop" title="Yukarı Çık">↑</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+
+<script>
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll', () => { btn.classList.toggle('show', window.scrollY > 400); });
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/[&<>'"]/g, t => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[t] || t));
+}
+
+async function initAccountPage() {
+  const user = window.DorukAuth && window.DorukAuth.getUser();
+  const booster = window.DorukAuth && window.DorukAuth.getBooster();
+  const gate = document.getElementById('accountGate');
+  const view = document.getElementById('accountView');
+
+  if (!user) {
+    view.style.display = 'none';
+    gate.style.display = 'block';
+    gate.innerHTML = booster ? `
+      <div class="auth-gate-banner">
+        <span class="auth-gate-icon">🛡️</span>
+        <h3>BOOSTER OTURUMU AÇIK</h3>
+        <p>Şu anda <b>${esc(booster)}</b> booster hesabıyla giriş yapmış durumdasınız.</p>
+        <div class="auth-gate-actions"><a href="booster-panel.html" class="btn">🛡️ Booster Paneline Git</a></div>
+      </div>
+    ` : `
+      <div class="auth-gate-banner">
+        <span class="auth-gate-icon">👤</span>
+        <h3>HESABINIZI GÖRMEK İÇİN GİRİŞ YAPIN</h3>
+        <p>Profil bilgilerinizi, şifre ayarlarınızı ve sipariş geçmişinizi görüntülemek için üye girişi yapmanız gerekir.</p>
+        <div class="auth-gate-actions"><a href="iletisim.html" class="btn">🔐 Giriş Yap veya Kayıt Ol</a></div>
+      </div>
+    `;
+    return;
+  }
+
+  gate.style.display = 'none';
+  view.style.display = 'block';
+
+  document.getElementById('accUsername').textContent = user;
+  document.getElementById('accAvatar').textContent = user.charAt(0).toUpperCase();
+
+  // Kayıtlı Riot bilgilerini doldur
+  try {
+    const saved = JSON.parse(localStorage.getItem('doruk_riot_pref_' + user) || '{}');
+    if (saved.rid) document.getElementById('profRid').value = saved.rid;
+    if (saved.tag) document.getElementById('profTag').value = saved.tag;
+    if (saved.phone) document.getElementById('profPhone').value = saved.phone;
+  } catch (e) {}
+
+  // Supabase'den gerçek profil & siparişleri çek
+  if (window.DorukDB && window.DorukDB.isReady()) {
+    const [prof, orders] = await Promise.all([
+      window.DorukDB.getCurrentProfile(),
+      window.DorukDB.getCustomerOrders(user)
+    ]);
+
+    if (prof) {
+      document.getElementById('accEmail').textContent = prof.email || '-';
+      document.getElementById('accCreated').textContent = prof.createdAt || '-';
+    } else {
+      document.getElementById('accEmail').textContent = 'Oturum yenilemek için tekrar giriş yapabilirsiniz';
+    }
+
+    document.getElementById('accTotalOrders').textContent = orders.length;
+    document.getElementById('accActiveOrders').textContent = orders.filter(o => o.status === 'aktif').length;
+    document.getElementById('accDoneOrders').textContent = orders.filter(o => o.status === 'tamamlandi').length;
+    const spent = orders.reduce((s, o) => s + (o.priceNum || (parseInt(String(o.price || '0').replace(/[^\d]/g, ''), 10) / 100) || 0), 0);
+    document.getElementById('accTotalSpent').textContent = spent.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ₺';
+
+    const listEl = document.getElementById('accRecentOrders');
+    if (!orders.length) {
+      listEl.innerHTML = '<div class="feature-card" style="text-align:center;padding:24px;color:var(--m);">Henüz siparişiniz yok. <a href="siparis.html#siparis-formu" style="color:var(--r);font-weight:700;">İlk siparişini oluştur ➔</a></div>';
+    } else {
+      listEl.innerHTML = orders.slice(0, 3).map(o => {
+        const pill = o.status === 'aktif'
+          ? '<span class="status-pill status-active"><span class="chat-status-dot"></span> Devam Ediyor</span>'
+          : o.status === 'tamamlandi'
+            ? '<span class="status-pill status-done">✅ Tamamlandı</span>'
+            : '<span class="status-pill status-pending">⏳ Bekliyor</span>';
+        return `
+          <div class="feature-card" style="padding:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="order-pool-badge">${esc(o.id)}</span> ${pill}
+              <div style="font-family:'Teko',sans-serif;font-size:24px;color:#fff;margin-top:4px;">${esc(o.curRank)} <span style="color:var(--r);">➔</span> ${esc(o.tgtRank)}</div>
+              <small class="mut">🏆 ${o.progress || 0} Win • ⚔️ Booster: ${esc(o.booster || 'Atanıyor')} • 💰 ${esc(o.price)}</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${o.booster ? `<button type="button" class="btn sm" style="background:#2563eb;" onclick="openOrderChat('${esc(o.id)}', 'customer')">💬 Sohbet</button>` : ''}
+              <a href="siparislerim.html" class="btn sm s">Detay</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+}
+
+// Valorant profil bilgilerini kaydet
+document.getElementById('riotProfileForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const user = window.DorukAuth && window.DorukAuth.getUser();
+  if (!user) return;
+  const data = {
+    rid: document.getElementById('profRid').value.trim(),
+    tag: document.getElementById('profTag').value.trim().replace(/^#+/, ''),
+    phone: document.getElementById('profPhone').value.trim()
+  };
+  localStorage.setItem('doruk_riot_pref_' + user, JSON.stringify(data));
+  DorukUI.toast('✅ Valorant profil bilgilerin kaydedildi! Sipariş sayfasında otomatik dolacak.', { title: 'PROFİL GÜNCELLENDİ', type: 'success' });
+});
+
+// Gerçek Şifre Değiştirme (Supabase Auth)
+document.getElementById('changePassForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p1 = document.getElementById('newPass1').value;
+  const p2 = document.getElementById('newPass2').value;
+  if (p1 !== p2) {
+    await DorukUI.alert('⚠️ Yeni şifreler birbiriyle eşleşmiyor!', { title: 'ŞİFRE UYUŞMUYOR' });
+    return;
+  }
+  const btnEl = e.target.querySelector('button[type="submit"]');
+  const old = btnEl.textContent;
+  btnEl.disabled = true;
+  btnEl.textContent = '⏳ Güncelleniyor...';
+
+  const res = await window.DorukDB.changePassword(p1);
+  btnEl.disabled = false;
+  btnEl.textContent = old;
+
+  if (!res.ok) {
+    await DorukUI.alert('❌ Şifre değiştirilemedi: ' + (res.error || 'Lütfen tekrar giriş yapıp deneyin.'), { title: 'ŞİFRE HATASI' });
+    return;
+  }
+  await DorukUI.alert('✅ Şifreniz başarıyla güncellendi!', { title: 'ŞİFRE GÜNCELLENDİ', type: 'success' });
+  e.target.reset();
+});
+
+document.addEventListener('DOMContentLoaded', initAccountPage);
+</script>
+</body>
+</html>

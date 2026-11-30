@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1923">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk Elo Boost">
+<meta property="og:title" content="DORUK ELO BOOST — İşlem Başarılı">
+<meta property="og:description" content="Türkiye'nin en güvenilir Valorant Elo Boost hizmeti.">
+<meta property="og:image" content="jett-sol-opt.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>DORUK ELO BOOST — İşlem Başarılı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" class="side-hero hero-left" alt="" aria-hidden="true" decoding="async">
+<img src="jett-sag.png" class="side-hero hero-right" alt="" aria-hidden="true" decoding="async">
+
+<header id="top">
+  <a href="index.html" class="brand-link">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,8 22,8 32,40 42,8 60,8 38,58 26,58" fill="#ff4655"/>
+      <polygon points="22,8 32,40 42,8 38,8 32,26 26,8" fill="#0f1923"/>
+    </svg>
+    <h1>DORUK <span>ELO BOOST</span></h1>
+  </a>
+</header>
+
+<main>
+  <nav>
+    <a href="index.html">🏠 Ana Sayfa</a>
+    <a href="siparis.html#fiyatlar">📊 Fiyatlar</a>
+    <a href="siparis.html#siparis-formu">🛒 Sipariş</a>
+    <a href="kadromuz.html">⚔️ Kadromuz</a>
+    <a href="iletisim.html">👤 Giriş / İletişim</a>
+  </nav>
+
+  <section class="hero-box reveal" style="text-align:center;max-width:620px;margin:40px auto;">
+    <!-- Animated Check -->
+    <div style="margin-bottom:20px;">
+      <svg viewBox="0 0 80 80" width="80" height="80" style="filter:drop-shadow(0 0 15px rgba(74,222,128,0.5));">
+        <circle cx="40" cy="40" r="36" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="226" stroke-dashoffset="226" style="animation:drawCircle 0.6s ease forwards;" />
+        <polyline points="26,42 36,52 56,30" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60" style="animation:drawCheck 0.4s 0.5s ease forwards;" />
+      </svg>
+    </div>
+
+    <span class="hero-tag" style="color:#4ade80;border-color:#16a34a;background:rgba(22,163,74,0.18);">✓ İŞLEM BAŞARIYLA ALINDI</span>
+    <h2 style="margin-top:12px;">TALEBİNİZ BİZE ULAŞTI!</h2>
+    <p style="margin:8px auto 28px;max-width:480px;">Form bilgileriniz sistemimize kaydedildi. Ekibimiz en kısa sürede işleminizi başlatacak ve sizinle iletişime geçecektir.</p>
+
+    <div class="g-3" style="margin-bottom:24px;text-align:center;">
+      <div class="feature-card" style="padding:16px;">
+        <div>
+          <span style="font-size:24px;display:block;margin-bottom:6px;">⏱️</span>
+          <h3 style="font-size:18px;">Ortalama Yanıt</h3>
+          <p style="margin:0;font-size:13px;">30 dakika içinde</p>
+        </div>
+      </div>
+      <div class="feature-card" style="padding:16px;cursor:pointer;" onclick="window.openLiveChat && window.openLiveChat();" title="Canlı Desteğe Yaz">
+        <div>
+          <span style="font-size:24px;display:block;margin-bottom:6px;">💬</span>
+          <h3 style="font-size:18px;">Canlı Destek</h3>
+          <p style="margin:0;font-size:13px;color:#4ade80;">Sağ alttan hemen yazın</p>
+        </div>
+      </div>
+      <div class="feature-card" style="padding:16px;">
+        <div>
+          <span style="font-size:24px;display:block;margin-bottom:6px;">📧</span>
+          <h3 style="font-size:18px;">E-Posta</h3>
+          <p style="margin:0;font-size:13px;">Onay maili gönderildi</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gerçek Sipariş Özeti Kutusu (Dinamik) -->
+    <div id="lastOrderSummary" style="margin-bottom:24px;"></div>
+
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="siparislerim.html" class="btn">📦 Siparişlerime Git ➔</a>
+      <a href="index.html" class="btn s">🏠 Ana Sayfaya Dön</a>
+    </div>
+  </section>
+</main>
+
+<footer class="mega-footer" id="siteFooter"></footer>
+
+<style>
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+</style>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Son Verilen Siparişi Ekrana Bas
+try {
+  const lastOrder = JSON.parse(localStorage.getItem('doruk_last_order'));
+  const container = document.getElementById('lastOrderSummary');
+  if (lastOrder && container) {
+    container.innerHTML = `
+      <div class="feature-card" style="text-align:left;padding:18px 22px;border-color:rgba(255,70,85,0.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;margin-bottom:12px;">
+          <span style="font-family:'Teko',sans-serif;font-size:22px;color:var(--r);">Sipariş No: ${lastOrder.id}</span>
+          <span style="color:#4ade80;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;">
+            <span class="chat-status-dot"></span> Havuzda Booster Bekliyor
+          </span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;color:#cbd5e1;">
+          <div>🎮 <b>Riot ID:</b> <span style="color:#fff;">${lastOrder.riotId}</span></div>
+          <div>💰 <b>Toplam Tutar:</b> <b style="color:#4ade80;">${lastOrder.price}</b></div>
+          <div>📊 <b>Hedef:</b> <span style="color:#fff;">${lastOrder.curRank} ➔ ${lastOrder.tgtRank}</span></div>
+          <div>🕒 <b>Tahmini Süre:</b> <span style="color:#fff;">${lastOrder.time}</span></div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn sm" style="background:#2563eb;width:100%;box-shadow:0 0 15px rgba(37,99,235,0.4);" onclick="openOrderChat('${lastOrder.id}', 'customer')">💬 Booster ile Canlı Sohbeti Aç</button>
+        </div>
+      </div>
+    `;
+  }
+} catch (e) {}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="chat.js"></script>
+<script src="order-chat.js"></script>
+</body>
+</html>
